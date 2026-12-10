@@ -1,0 +1,62 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/benzinske-pumpe/*"
+  to = "/djelatnosti/benzinske-pumpe"
+  status = 301
+
+[[redirects]]
+  from = "/samoposluzna-praona/*"
+  to = "/djelatnosti/autopraonice"
+  status = 301
+
+[[redirects]]
+  from = "/djelatnosti/"
+  to = "/#djelatnosti"
+  status = 301
+
+[[redirects]]
+  from = "/specijalni-transport-3/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/kvaliteta-goriva/"
+  to = "/kvaliteta-goriva"
+  status = 301
+
+[[redirects]]
+  from = "/isomax/"
+  to = "/kvaliteta-goriva#isomax"
+  status = 301
+
+[[redirects]]
+  from = "/club-card/"
+  to = "/club-card"
+  status = 301
+
+[[redirects]]
+  from = "/galerija/"
+  to = "/galerija"
+  status = 301
+
+[[redirects]]
+  from = "/kontakti/*"
+  to = "/kontakt"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
