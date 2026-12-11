@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { company, services } from '../data/content'
-import { Arrow, Phone, IMG } from './ui'
+import { Arrow, IMG } from './ui'
 
 const nav = [
   { to: '/djelatnosti/benzinske-pumpe', label: 'Djelatnosti', match: '/djelatnosti' },
@@ -11,81 +11,51 @@ const nav = [
   { to: '/kontakt', label: 'Kontakt' },
 ]
 
-function Header() {
+function TopBar() {
   const { pathname } = useLocation()
-  const [solid, setSolid] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    let last = window.scrollY
-    const on = () => {
-      const y = window.scrollY
-      setSolid(y > 40)
-      setHidden(y > 500 && y > last + 2)
-      if (y < last - 2) setHidden(false)
-      last = y
-    }
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
-
-  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [open])
+  const isOn = (n: { to: string; match?: string }) => (n.to === '/' ? pathname === '/' : pathname.startsWith(n.match || n.to))
 
   return (
     <>
-      <header className={`header ${solid || open ? 'solid' : ''} ${hidden && !open ? 'hidden' : ''}`}>
-        <div className="wrap">
-          <Link to="/" className="brand" aria-label="IBRAHIMOVIĆ d.o.o. — početna">
-            <img src={IMG + "logo-white.png"} alt="IBRAHIMOVIĆ d.o.o." width="900" height="151" />
+      <header className="topbar">
+        <div className="wrap topbar-in">
+          <Link to="/" className="logo" aria-label="IBRAHIMOVIĆ d.o.o. — naslovna">
+            <img src={IMG + 'logo-ink.png'} alt="IBRAHIMOVIĆ d.o.o." width="900" height="151" />
           </Link>
-          <nav className="nav" aria-label="Glavna navigacija">
-            {nav.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                className={() => (pathname.startsWith(n.match || n.to) ? 'active' : '')}
-              >
-                {n.label}
-              </NavLink>
+          <nav className="menu" aria-label="Glavna navigacija">
+            {nav.map((n, i) => (
+              <Link key={n.to} to={n.to} className={isOn(n) ? 'on' : ''}>
+                <small>0{i + 1}</small>{n.label}
+              </Link>
             ))}
           </nav>
-          <div className="header-cta">
-            <a className="header-phone" href={company.phoneHref}><Phone /> {company.phone}</a>
-            <button
-              className={`burger ${open ? 'open' : ''}`}
-              aria-label={open ? 'Zatvori meni' : 'Otvori meni'}
-              aria-expanded={open}
-              onClick={() => setOpen((o) => !o)}
-            >
-              <span /><span />
+          <div className="bar-right">
+            <a className="bar-phone" href={company.phoneHref}><i aria-hidden="true" />{company.phone}</a>
+            <Link className="bar-cta" to="/kontakt">Zatražite ponudu</Link>
+            <button className={`menu-btn ${open ? 'open' : ''}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Zatvori meni' : 'Otvori meni'}>
+              {open ? 'Zatvori' : 'Meni'} <b />
             </button>
           </div>
         </div>
       </header>
-      <div className={`mobile-menu ${open ? 'open' : ''}`} aria-hidden={!open}>
+      <div className={`drawer ${open ? 'open' : ''}`} aria-hidden={!open}>
         <nav aria-label="Mobilna navigacija">
           {[{ to: '/', label: 'Naslovna' }, ...nav].map((n, i) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              tabIndex={open ? 0 : -1}
-              className={(n.to === '/' ? pathname === '/' : pathname.startsWith((n as any).match || n.to)) ? 'active' : ''}
-              style={{ transitionDelay: open ? `${120 + i * 50}ms` : '0ms' }}
-            >
-              {n.label} <small>0{i + 1}</small>
+            <Link key={n.to} to={n.to} className={`dl ${isOn(n) ? 'on' : ''}`} tabIndex={open ? 0 : -1}>
+              <small>0{i}</small>{n.label}<Arrow size={20} />
             </Link>
           ))}
         </nav>
-        <div className="mobile-menu-foot">
-          <span>{company.address}, {company.city}</span>
+        <div className="drawer-foot">
+          <span className="mono">{company.address} · {company.city}</span>
           <a href={company.phoneHref} tabIndex={open ? 0 : -1}>{company.phone}</a>
           <a href={`mailto:${company.email}`} tabIndex={open ? 0 : -1}>{company.email}</a>
         </div>
@@ -98,23 +68,17 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="footer-top">
+        <div className="footer-cols">
           <div>
-            <img src={IMG + "logo-white.png"} alt="IBRAHIMOVIĆ d.o.o." width="900" height="151" loading="lazy" />
-            <p style={{ maxWidth: '36ch' }}>
-              Prodaja i distribucija naftnih derivata od 1996. godine. Privatna kompanija sa sjedištem u Bosanskoj Krupi.
-            </p>
-            <p className="footer-note">
+            <h5>IBRAHIMOVIĆ d.o.o.</h5>
+            <p style={{ maxWidth: '34ch' }}>Prodaja i distribucija naftnih derivata od 28.02.1996. Privatna kompanija sa sjedištem u Bosanskoj Krupi.</p>
+            <p className="mono" style={{ opacity: 0.55, maxWidth: '40ch', textTransform: 'none', letterSpacing: 0 }}>
               Specijalni transport (prijevoz kamiona i građevinskih mašina) posluje kao zasebna kompanija.
             </p>
           </div>
           <div>
             <h5>Djelatnosti</h5>
-            <ul>
-              {services.map((s) => (
-                <li key={s.slug}><Link to={`/djelatnosti/${s.slug}`}>{s.title}</Link></li>
-              ))}
-            </ul>
+            <ul>{services.map((s) => <li key={s.slug}><Link to={`/djelatnosti/${s.slug}`}>{s.title}</Link></li>)}</ul>
           </div>
           <div>
             <h5>Kompanija</h5>
@@ -129,16 +93,19 @@ function Footer() {
           <div>
             <h5>Kontakt</h5>
             <ul>
-              <li>{company.address}<br />{company.city}, BiH</li>
+              <li>{company.address}, {company.city}</li>
               <li><a href={company.phoneHref}>{company.phone}</a></li>
               <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
-              <li><a href={company.facebook} target="_blank" rel="noopener noreferrer">Facebook <Arrow size={11} /></a></li>
+              <li><a href={company.facebook} target="_blank" rel="noopener noreferrer">Facebook ↗</a></li>
             </ul>
           </div>
         </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} IBRAHIMOVIĆ d.o.o. Sva prava zadržana.</span>
-          <span>Ljusina bb · Bosanska Krupa · Bosna i Hercegovina</span>
+        <Link to="/" className="footer-word" aria-label="Naslovna">
+          <img src={IMG + 'logo-white-xl.png'} alt="IBRAHIMOVIĆ" width="1574" height="264" loading="lazy" />
+        </Link>
+        <div className="footer-bot mono">
+          <span>© {new Date().getFullYear()} IBRAHIMOVIĆ d.o.o.</span>
+          <span>Ljusina bb · Bosanska Krupa · BiH</span>
         </div>
       </div>
     </footer>
@@ -149,7 +116,10 @@ export default function Layout() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 60)
+      const t = setTimeout(() => {
+        const el = document.getElementById(hash.slice(1))
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' })
+      }, 60)
       return () => clearTimeout(t)
     }
     window.scrollTo(0, 0)
@@ -157,10 +127,8 @@ export default function Layout() {
   return (
     <>
       <a href="#main" className="skip">Preskoči na sadržaj</a>
-      <Header />
-      <main id="main">
-        <Outlet />
-      </main>
+      <TopBar />
+      <main id="main"><Outlet /></main>
       <Footer />
     </>
   )
