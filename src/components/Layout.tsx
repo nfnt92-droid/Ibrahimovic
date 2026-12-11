@@ -39,7 +39,7 @@ function TopBar() {
           </nav>
           <div className="bar-right">
             <a className="bar-phone" href={company.phoneHref}><i aria-hidden="true" />{company.phone}</a>
-            <Link className="bar-cta" to="/kontakt">Zatražite ponudu</Link>
+            <Link className="bar-cta" to="/kontakt">Kontakt</Link>
             <button className={`menu-btn ${open ? 'open' : ''}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Zatvori meni' : 'Otvori meni'}>
               {open ? 'Zatvori' : 'Meni'} <b />
             </button>
@@ -70,9 +70,9 @@ function Footer() {
       <div className="wrap">
         <div className="footer-cols">
           <div>
-            <h5>IBRAHIMOVIĆ d.o.o.</h5>
+            <img className="footer-logo" src={IMG + 'logo-white.png'} alt="IBRAHIMOVIĆ d.o.o." width="900" height="151" loading="lazy" />
             <p style={{ maxWidth: '34ch' }}>Prodaja i distribucija naftnih derivata od 28.02.1996. Privatna kompanija sa sjedištem u Bosanskoj Krupi.</p>
-            <p className="mono" style={{ opacity: 0.55, maxWidth: '40ch', textTransform: 'none', letterSpacing: 0 }}>
+            <p style={{ opacity: 0.6, maxWidth: '40ch', fontSize: '0.84rem' }}>
               Specijalni transport (prijevoz kamiona i građevinskih mašina) posluje kao zasebna kompanija.
             </p>
           </div>
@@ -100,9 +100,6 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <Link to="/" className="footer-word" aria-label="Naslovna">
-          <img src={IMG + 'logo-white-xl.png'} alt="IBRAHIMOVIĆ" width="1574" height="264" loading="lazy" />
-        </Link>
         <div className="footer-bot mono">
           <span>© {new Date().getFullYear()} IBRAHIMOVIĆ d.o.o.</span>
           <span>Ljusina bb · Bosanska Krupa · BiH</span>

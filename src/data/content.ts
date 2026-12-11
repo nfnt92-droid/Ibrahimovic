@@ -96,8 +96,8 @@ export const services: Service[] = [
       'Usluga je dostupna kupcima iz regiona, ali i našoj dijaspori — koja može naručiti lož ulje za svoje bližnje uz plaćanje putem bankovne transakcije.',
     ],
     points: ['Narudžba telefonom, lično ili online', 'Dostava prema planu termina', 'Za region i dijasporu — plaćanje bankovnom transakcijom'],
-    image: 'terminal',
-    imageAlt: 'Utovar autocisterni na terminalu',
+    image: 'cisterne-detalj',
+    imageAlt: 'Autocisterna IBRAHIMOVIĆ za dostavu derivata',
     cta: { label: 'Naruči lož ulje', to: '/kontakt' },
   },
   {
@@ -161,12 +161,12 @@ export const qualityPillars = [
 
 export const gallery = [
   { src: 'bp-ljusina-noc', alt: 'Benzinska pumpa IBRAHIMOVIĆ-OIL, Ljusina', w: 1498, h: 725, cat: 'Benzinska pumpa' },
-  { src: 'praona-noc', alt: 'IBRAHIMOVIĆ CAR WASH noću', w: 800, h: 482, cat: 'Autopraonica' },
-  { src: 'market', alt: 'Mini market BP IBRAHIMOVIĆ', w: 800, h: 473, cat: 'Mini market' },
-  { src: 'cisterne', alt: 'Autocisterne IBRAHIMOVIĆ', w: 800, h: 600, cat: 'Distribucija' },
-  { src: 'praona-dan', alt: 'Samoposlužna autopraonica danju', w: 800, h: 450, cat: 'Autopraonica' },
+  { src: 'praona-noc', alt: 'IBRAHIMOVIĆ CAR WASH noću', w: 1024, h: 618, cat: 'Autopraonica' },
+  { src: 'market', alt: 'Mini market BP IBRAHIMOVIĆ', w: 1024, h: 592, cat: 'Mini market' },
+  { src: 'cisterne', alt: 'Autocisterne IBRAHIMOVIĆ', w: 1024, h: 744, cat: 'Distribucija' },
+  { src: 'praona-dan', alt: 'Samoposlužna autopraonica danju', w: 1280, h: 720, cat: 'Autopraonica' },
   { src: 'caffe', alt: 'Caffe bar', w: 800, h: 600, cat: 'Caffe bar' },
   { src: 'market-unutra', alt: 'Asortiman mini marketa', w: 800, h: 600, cat: 'Mini market' },
   { src: 'terasa', alt: 'Terasa caffe bara', w: 800, h: 450, cat: 'Caffe bar' },
-  { src: 'bp-dan', alt: 'Benzinska pumpa IBRAHIMOVIĆ-OIL i caffe', w: 800, h: 600, cat: 'Benzinska pumpa' },
+  { src: 'bp-dan', alt: 'Benzinska pumpa IBRAHIMOVIĆ-OIL i caffe', w: 1600, h: 900, cat: 'Benzinska pumpa' },
 ]

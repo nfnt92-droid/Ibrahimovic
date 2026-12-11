@@ -11,11 +11,11 @@ function PageHead({ title, lead, crumb, image, tag }: { title: ReactNode; lead?:
         <nav className="crumb mono" aria-label="Putanja"><Link to="/">Naslovna</Link><span>/</span><span>{crumb}</span></nav>
         <div>
           {tag && <span className="tag" style={{ marginBottom: '1.2rem' }}>{tag}</span>}
-          <h1 className="t-xl" style={{ fontSize: 'clamp(2.8rem, 7vw, 6.6rem)' }}>{title}</h1>
+          <h1 className="t-xl">{title}</h1>
           {lead && <p className="lede">{lead}</p>}
         </div>
       </div>
-      {image && <div className="ph-photo"><Img name={image} alt="" eager /></div>}
+      {image && <div className="wrap ph-media"><div className="ph-photo"><Img name={image} alt="" eager /></div></div>}
     </section>
   )
 }
@@ -33,7 +33,7 @@ export function ServicePage() {
       <PageHead title={s.title} lead={s.short} crumb={`Djelatnosti / ${s.index}`} image={s.image} tag={`Djelatnost ${s.index} / 05`} />
       <section className="sec">
         <div className="wrap svc-page">
-          <span className="tag">Opis</span>
+          <span className="tag">Opis djelatnosti</span>
           <div>
             <Reveal>
               <p className="t-m">{s.lead}</p>
@@ -73,7 +73,7 @@ export function QualityPage() {
   useSeo('Kvaliteta goriva i ISOMAX — IBRAHIMOVIĆ d.o.o.', 'PVC cjevovod bez korozije, šest filtera i povrat para. ISOMAX goriva — ovlašteni partner HIFA-OIL.', '/kvaliteta-goriva')
   return (
     <>
-      <PageHead title={<>Tehnologija koja<br />čuva gorivo.</>} crumb="Kvaliteta goriva" tag="Kvaliteta goriva i ISOMAX" lead="Pumpa u Ljusini izgrađena je prema savremenim standardima, kodeksima i propisima tržišta Evropske unije — s tehnološkim novinama koje smo prvi uveli na tržište BiH." />
+      <PageHead title="Tehnologija koja čuva gorivo." crumb="Kvaliteta goriva" tag="Kvaliteta goriva i ISOMAX" lead="Pumpa u Ljusini izgrađena je prema savremenim standardima, kodeksima i propisima tržišta Evropske unije — s tehnološkim novinama koje smo prvi uveli na tržište BiH." />
       <Quality more={false} />
       <Isomax />
     </>
@@ -84,8 +84,8 @@ export function ClubPage() {
   useSeo('Club Card „Naš kupac“ — IBRAHIMOVIĆ d.o.o.', 'Potrošačka kartica „Naš kupac“ — dodatni popust od 5 do 10 feninga po litru goriva. Zatražite karticu online ili na pumpi u Ljusini.', '/club-card')
   return (
     <>
-      <PageHead title={<>Club Card<br />„Naš kupac“</>} crumb="Club Card" tag="Program lojalnosti" lead="Kartica za krajnje potrošače koja nagrađuje vašu lojalnost." />
-      <ClubCard cta={false} />
+      <PageHead title="Club Card „Naš kupac“" crumb="Club Card" tag="Program lojalnosti" lead="Kartica za krajnje potrošače koja nagrađuje vašu lojalnost." />
+      <div style={{ marginTop: 'calc(var(--sec) * -0.5)' }}><ClubCard cta={false} /></div>
       <section className="sec white" id="pristupnica" style={{ borderTop: '1px solid var(--rule-strong)' }}>
         <div className="wrap svc-page">
           <div>

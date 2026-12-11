@@ -2,18 +2,7 @@ import type { InputHTMLAttributes } from 'react'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { company, gallery, isomaxBenefits, people, qualityPillars, services, tel } from '../data/content'
-import { Arrow, IMG, Img, Plus, Reveal, encodeForm } from './ui'
-
-/* ---------------- Ticker ---------------- */
-export function Ticker() {
-  const items = ['Benzinska pumpa Ljusina', 'Prodaja goriva u tranzitu', 'Dostava lož ulja', 'Car Wash 00–24', 'Mini market', 'Caffe bar', 'ISOMAX goriva', 'Od 1996.']
-  const row = [...items, ...items]
-  return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker-track">{row.map((t, i) => <span key={i}>{t}</span>)}</div>
-    </div>
-  )
-}
+import { Arrow, IMG, Img, Reveal, encodeForm } from './ui'
 
 /* ---------------- Djelatnosti: interaktivni indeks ---------------- */
 export function Services() {
@@ -22,9 +11,10 @@ export function Services() {
     <section className="sec dark" id="djelatnosti">
       <div className="wrap">
         <div className="sec-top">
-          <span className="tag">02 — Djelatnosti</span>
+          <span className="tag">Djelatnosti</span>
           <Reveal>
-            <h2 className="t-l">Pet djelatnosti.<br /><span className="green">Jedan standard.</span></h2>
+            <h2 className="t-l">Pet djelatnosti, jedan standard usluge.</h2>
+            <p className="lede">Od maloprodaje i distribucije goriva do pranja vozila i pauze uz kafu — sve na jednom mjestu, pod imenom koje kupci poznaju od 1996.</p>
           </Reveal>
         </div>
         <div className="svc-wrap">
@@ -34,14 +24,14 @@ export function Services() {
                 <button className="svc-btn" onClick={() => setActive(i)} aria-expanded={active === i}>
                   <span className="mono">{s.index}</span>
                   <h3>{s.title}</h3>
-                  <span className="plus"><Plus /></span>
+                  <span className="pm" aria-hidden="true" />
                 </button>
                 <div className="svc-detail">
                   <div>
                     <div className="svc-detail-in">
                       <Img name={s.image} alt={s.imageAlt} className="m-img" />
                       <p>{s.short}</p>
-                      <Link className="btn btn-outline" to={`/djelatnosti/${s.slug}`}>Detaljnije <Arrow /></Link>
+                      <Link className="text-link" to={`/djelatnosti/${s.slug}`}>Saznajte više <Arrow size={13} /></Link>
                     </div>
                   </div>
                 </div>
@@ -68,38 +58,40 @@ export function Services() {
 /* ---------------- Kvaliteta goriva ---------------- */
 export function Quality({ more = true }: { more?: boolean }) {
   return (
-    <section className="sec on-green" id="kvaliteta">
+    <section className="sec alt" id="kvaliteta">
       <div className="wrap">
         <div className="sec-top">
-          <span className="tag">03 — Kvaliteta goriva</span>
+          <span className="tag">Kvaliteta goriva</span>
           <Reveal>
-            <h2 className="t-l">Kvaliteta goriva<br />je jako bitna.</h2>
-            <p className="lede" style={{ marginTop: '1.4rem', color: 'var(--ink)' }}>
+            <h2 className="t-l">Kvaliteta goriva je jako bitna.</h2>
+            <p className="lede">
               Pumpa je izgrađena po savremenim standardima, kodeksima i propisima tržišta Evropske unije — s rješenjima koja smo među prvima uveli na tržište BiH.
             </p>
           </Reveal>
         </div>
         <div className="q-grid">
-          <Reveal img className="q-cell q-photo">
-            <Img name="stanica-noc" alt="Moderna benzinska stanica noću" />
-            <span className="q-lbl mono">Standardi tržišta EU</span>
+          <Reveal img as="figure" className="q-photo">
+            <Img name="pumpa-detalj" alt="Agregati za točenje goriva na BP IBRAHIMOVIĆ-OIL" />
+            <figcaption className="q-lbl mono">Izgrađeno po standardima tržišta EU</figcaption>
           </Reveal>
-          {qualityPillars.map((p, i) => (
-            <Reveal key={p.title} className="q-cell q-spec" delay={i * 80}>
-              <span className="q-k">{p.k}</span>
-              <div>
-                <span className="mono">Spec. 0{i + 1}</span>
-                <h4 style={{ marginTop: '0.5rem' }}>{p.title}</h4>
-                <p>{p.text}</p>
+          <div className="q-specs">
+            {qualityPillars.map((p, i) => (
+              <Reveal key={p.title} className="q-spec" delay={i * 80}>
+                <span className="q-k">{p.k}</span>
+                <div>
+                  <span className="mono">Specifikacija 0{i + 1}</span>
+                  <h4>{p.title}</h4>
+                  <p>{p.text}</p>
+                </div>
+              </Reveal>
+            ))}
+            {more && (
+              <div className="q-foot">
+                <span className="mono">Ovlašteni partner HIFA-OIL</span>
+                <Link className="text-link" to="/kvaliteta-goriva">Kvaliteta goriva i ISOMAX <Arrow size={13} /></Link>
               </div>
-            </Reveal>
-          ))}
-          {more && (
-            <div className="q-cell q-foot">
-              <span className="mono">Ovlašteni partner HIFA-OIL · ISOMAX goriva</span>
-              <Link className="btn btn-ink" to="/kvaliteta-goriva">Kvaliteta i ISOMAX <Arrow /></Link>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -111,11 +103,11 @@ export function Isomax() {
   return (
     <section className="sec dark" id="isomax">
       <div className="wrap">
-        <div className="iso-word" aria-hidden="true">ISO<span>MAX</span></div>
-        <div className="iso-intro">
-          <span className="tag">04 — Ovlašteni partner HIFA-OIL</span>
+        <div className="iso-head">
+          <span className="tag">ISOMAX · Partner HIFA-OIL</span>
           <Reveal>
-            <p className="t-m" style={{ maxWidth: '24ch' }}>Na pumpama BP Ibrahimović točite visokokvalitetna ISOMAX goriva.</p>
+            <h2 className="iso-title">ISO<span>MAX</span> goriva na pumpama BP Ibrahimović.</h2>
+            <p className="lede" style={{ marginTop: 18 }}>Kao ovlašteni partner HIFA-OIL, kupcima nudimo visokokvalitetna ISOMAX goriva — za čišći motor, manje naslaga i stabilnu potrošnju.</p>
           </Reveal>
         </div>
         <ul className="iso-grid">
@@ -149,25 +141,22 @@ export function ClubCard({ cta = true }: { cta?: boolean }) {
   return (
     <section className="sec" id="club-card">
       <div className="wrap">
-        <div className="sec-top">
-          <span className="tag">05 — Program lojalnosti</span>
-          <Reveal><h2 className="t-l">Kartica „Naš kupac“.</h2></Reveal>
+        <div className="sec-top" style={cta ? undefined : { display: 'none' }}>
+          <span className="tag">Club Card</span>
+          <Reveal><h2 className="t-l">Kartica „Naš kupac“ — lojalnost koja se isplati.</h2></Reveal>
         </div>
         <div className="club">
-          <Reveal>
+          <Reveal className="club-text">
             <p className="lede">Potrošačka kartica za krajnje kupce — dodatni popust na gorivo i niz drugih pogodnosti kao nagrada za vjernost.</p>
-            <div className="club-big">5–10<em>.</em></div>
-            <span className="mono">Feninga po litru · samo naftni derivati</span>
-          </Reveal>
-          <Reveal><LoyaltyCard /></Reveal>
-          <Reveal>
+            <div className="club-big">5–10<small>feninga popusta po litru</small></div>
+            <span className="mono">Popust se odnosi isključivo na naftne derivate</span>
             <div className="club-steps">
               <div><b>Lično</b><span>Na benzinskoj pumpi u Ljusini, sjedištu kompanije.</span></div>
               <div><b>Online</b><span>Popunjavanjem obrasca za izradu kartice.</span></div>
-              <div><b>Napomena</b><span>Popust se ne odnosi na ostali asortiman.</span></div>
             </div>
-            {cta && <Link className="btn btn-green" to="/club-card#pristupnica" style={{ width: '100%', marginTop: '1.4rem' }}>Zatražite karticu <Arrow /></Link>}
+            {cta && <Link className="btn btn-green" to="/club-card#pristupnica" style={{ marginTop: 32 }}>Zatražite karticu <Arrow /></Link>}
           </Reveal>
+          <Reveal className="club-visual"><LoyaltyCard /></Reveal>
         </div>
       </div>
     </section>
@@ -177,33 +166,34 @@ export function ClubCard({ cta = true }: { cta?: boolean }) {
 /* ---------------- B2B ---------------- */
 export function B2B() {
   return (
-    <section className="b2b" id="partneri">
-      <div className="b2b-photo">
-        <Img name="cisterna-put" alt="Autocisterna na putu" />
-        <span className="tag">06 — Poslovni partneri</span>
-      </div>
-      <div className="b2b-body">
-        <Reveal>
-          <span className="tag">Za firme, prevoznike i veleprodaju</span>
-          <h2 className="t-l">Gorivo za posao koji ne staje.</h2>
+    <section className="sec white" id="partneri">
+      <div className="wrap b2b">
+        <Reveal img as="figure" className="b2b-photo">
+          <Img name="cisterne" alt="Autocisterne IBRAHIMOVIĆ za transport naftnih derivata" />
         </Reveal>
-        <div className="b2b-rows">
-          <Reveal className="b2b-row">
-            <span className="mono">Firme</span>
-            <div><h3>Prodaja u tranzitu</h3><p>Dostava, nabavka i prodaja goriva u tranzitu, uz fleksibilne kombinacije narudžbi.</p></div>
+        <div className="b2b-body">
+          <Reveal>
+            <span className="tag">Poslovni partneri</span>
+            <h2 className="t-l">Gorivo za posao koji ne staje.</h2>
           </Reveal>
-          <Reveal className="b2b-row" delay={80}>
-            <span className="mono">Transportni operateri</span>
-            <div><h3>Transport derivata</h3><p>Autocisterne za transport naftnih derivata — brza i pouzdana distribucija, osnovna djelatnost od 1996.</p></div>
-          </Reveal>
-          <Reveal className="b2b-row" delay={160}>
-            <span className="mono">Veleprodaja</span>
-            <div><h3>Direktan dogovor</h3><p>Količine, termine i uslove isporuke dogovarate direktno s komercijalnom službom.</p></div>
-          </Reveal>
-        </div>
-        <div className="b2b-contact">
-          <p><span className="mono muted">Komercijala</span><br /><b>Mirsad Šabić</b> · <a className="ulink" href="tel:+38761810215">+387 61 810 215</a></p>
-          <Link className="btn btn-ink" to="/kontakt">Zatražite ponudu <Arrow /></Link>
+          <div className="b2b-rows">
+            <Reveal className="b2b-row">
+              <span className="mono">Firme</span>
+              <h3>Prodaja u tranzitu</h3><p>Dostava, nabavka i prodaja goriva u tranzitu, uz fleksibilne kombinacije narudžbi.</p>
+            </Reveal>
+            <Reveal className="b2b-row" delay={80}>
+              <span className="mono">Transportni operateri</span>
+              <h3>Transport derivata</h3><p>Autocisterne za transport naftnih derivata — brza i pouzdana distribucija, osnovna djelatnost od 1996.</p>
+            </Reveal>
+            <Reveal className="b2b-row" delay={160}>
+              <span className="mono">Veleprodaja</span>
+              <h3>Direktan dogovor</h3><p>Količine, termine i uslove isporuke dogovarate direktno s komercijalnom službom.</p>
+            </Reveal>
+          </div>
+          <div className="b2b-contact">
+            <p><span className="mono">Komercijala</span><br /><b>Mirsad Šabić</b> · <a className="ulink" href="tel:+38761810215">+387 61 810 215</a></p>
+            <Link className="btn btn-ink" to="/kontakt">Zatražite ponudu <Arrow /></Link>
+          </div>
         </div>
       </div>
     </section>
@@ -271,12 +261,12 @@ export function GalleryStrip() {
   }
 
   return (
-    <section className="sec" id="galerija" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
+    <section className="sec" id="galerija">
       <div className="wrap">
-        <div className="sec-top" style={{ marginBottom: 0 }}>
-          <span className="tag">07 — Galerija</span>
+        <div className="sec-top">
+          <span className="tag">Galerija</span>
           <div className="gal-head">
-            <Reveal><h2 className="t-l">Naši objekti.</h2></Reveal>
+            <Reveal><h2 className="t-l">Naši objekti i oprema.</h2></Reveal>
             <div className="gal-ctrl">
               <button onClick={() => go(-1)} aria-label="Prethodne fotografije"><span style={{ transform: 'scaleX(-1)', display: 'grid' }}><Arrow /></span></button>
               <span className="mono">{String(pos).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')}</span>
@@ -285,16 +275,16 @@ export function GalleryStrip() {
           </div>
         </div>
       </div>
-      <div className="strip" ref={ref}>
+      <div className="strip-wrap"><div className="strip" ref={ref}>
         {gallery.map((g, i) => (
           <figure key={g.src}>
             <button onClick={() => { if (!moved.current) open(i) }} aria-label={`Otvori: ${g.alt}`}>
-              <Img name={g.src} alt={g.alt} style={{ aspectRatio: `${g.w} / ${g.h}` }} />
+              <Img name={g.src} alt={g.alt} />
             </button>
-            <figcaption className="mono"><span>{String(i + 1).padStart(2, '0')}</span><span>{g.cat}</span></figcaption>
+            <figcaption><span className="mono">{g.cat}</span><span className="mono">{String(i + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')}</span></figcaption>
           </figure>
         ))}
-      </div>
+      </div></div>
       {box}
     </section>
   )
@@ -388,30 +378,31 @@ export function ClubForm() {
 /* ---------------- Kontakt ---------------- */
 export function Contact({ form = false }: { form?: boolean }) {
   return (
-    <section className="sec on-green" id="kontakt">
+    <section className="sec" id="kontakt">
       <div className="wrap">
         <div className="contact-hero">
-          <span className="tag">08 — Kontakt</span>
-          <a className="contact-phone" href={company.phoneHref}>{company.phone}</a>
-          <a className="contact-mail ulink" href={`mailto:${company.email}`}>{company.email}</a>
+          <span className="tag">Kontakt</span>
+          <div>
+            <a className="contact-phone" href={company.phoneHref}>{company.phone}</a>
+            <a className="contact-mail ulink" href={`mailto:${company.email}`}>{company.email}</a>
+          </div>
         </div>
         <div className="contact-grid">
           <div>
             <div className="people-t">
               {people.map((p) => (
                 <div className="pr" key={p.name}>
-                  <span className="mono">{p.role}</span>
-                  <b>{p.name}</b>
+                  <div><span className="mono">{p.role}</span><br /><b>{p.name}</b></div>
                   <div>{p.phones.map((ph) => <a key={ph} href={tel(ph)}>{ph}</a>)}</div>
                   <a href={`mailto:${p.email}`}>{p.email}</a>
                 </div>
               ))}
             </div>
-            {form && <div style={{ marginTop: '3rem' }}><span className="mono" style={{ display: 'block', marginBottom: '1rem' }}>Pošaljite poruku</span><ContactForm /></div>}
+            {form && <div style={{ marginTop: 56 }}><h3 className="t-s" style={{ marginBottom: 28 }}>Pošaljite poruku</h3><ContactForm /></div>}
           </div>
           <div className="addr-box">
             <div className="addr">
-              <div><span className="mono muted">Sjedište · BP IBRAHIMOVIĆ</span><b>{company.address}, {company.city}</b></div>
+              <div><span className="mono">Sjedište · BP Ibrahimović</span><b>{company.address}, {company.city}</b></div>
               <a className="ulink mono" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`} target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
             </div>
             <div className="map">

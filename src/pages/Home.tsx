@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { B2B, ClubCard, Contact, GalleryStrip, Isomax, Quality, Services, Ticker } from '../components/Sections'
+import { B2B, ClubCard, Contact, GalleryStrip, Isomax, Quality, Services } from '../components/Sections'
 import { Arrow, Img, Reveal, useSeo } from '../components/ui'
 
 export default function Home() {
@@ -14,51 +14,42 @@ export default function Home() {
       {/* 1 — HERO */}
       <section className="hero">
         <div className="wrap">
-          <div className="hero-meta mono">
-            <span>IBRAHIMOVIĆ d.o.o.</span>
-            <span>Est. 28.02.1996.</span>
-            <span>Ljusina bb, Bosanska Krupa</span>
-            <span>Nafta · Distribucija · Usluge</span>
-          </div>
           <div className="hero-head">
+            <span className="tag">IBRAHIMOVIĆ d.o.o. · Bosanska Krupa · Od 1996.</span>
             <h1 className="t-xl">
-              <span className="ln"><span>Snaga pouzdanosti.</span></span>
-              <span className="ln"><span>Pokretač svakodnevice.</span></span>
+              <span className="ln">Snaga pouzdanosti.</span>
+              <span className="ln">Pokretač svakodnevice.</span>
             </h1>
             <div className="hero-side">
-              <p className="lede">Prodaja i distribucija naftnih derivata, dostava lož ulja i moderna usluga na pumpi u Ljusini — za građane, firme i transportne operatere.</p>
+              <p className="lede">Prodaja i distribucija naftnih derivata, dostava lož ulja i moderna usluga na benzinskoj pumpi u Ljusini — za građane, firme i transportne operatere.</p>
               <div className="hero-actions">
                 <Link className="btn btn-green" to={{ pathname: '/', hash: 'djelatnosti' }}>Naše djelatnosti <Arrow /></Link>
-                <Link className="btn btn-outline" to="/kontakt">Kontaktirajte nas <Arrow /></Link>
+                <Link className="btn btn-outline" to="/kontakt">Kontaktirajte nas</Link>
               </div>
             </div>
           </div>
-        </div>
-        <div className="hero-frame">
-          <Img name="hero" mobile="hero-m" alt="Benzinska pumpa IBRAHIMOVIĆ-OIL u sumrak" eager />
-          <div className="hero-chip">
-            <span className="mono">BP Ibrahimović</span>
-            <b>Ljusina, Bosanska Krupa</b>
+          <div className="hero-frame">
+            <Img name="hero" mobile="hero-m" alt="Benzinska pumpa IBRAHIMOVIĆ-OIL u sumrak" eager />
           </div>
-        </div>
-        <div className="wrap">
+          <div className="hero-cap">
+            <span className="mono">BP Ibrahimović — Ljusina, Bosanska Krupa</span>
+            <span className="mono">Benzinska pumpa · Car wash · Mini market · Caffe bar</span>
+          </div>
           <div className="hero-stats">
-            <div><b>{years}</b><span className="mono muted">godina na tržištu</span></div>
-            <div><b>06</b><span className="mono muted">poslovnih jedinica</span></div>
-            <div><b>ISOMAX</b><span className="mono muted">partner HIFA-OIL</span></div>
-            <div><b>00–24</b><span className="mono muted">samoposlužna praona</span></div>
+            <div><b>{years}<em>+</em></b><span className="mono">Godina na tržištu</span></div>
+            <div><b>6</b><span className="mono">Poslovnih jedinica</span></div>
+            <div><b>ISOMAX</b><span className="mono">Partner HIFA-OIL</span></div>
+            <div><b>00–24</b><span className="mono">Samoposlužna praona</span></div>
           </div>
         </div>
       </section>
-
-      <Ticker />
 
       {/* 2 — O KOMPANIJI */}
       <section className="sec" id="o-nama">
         <div className="wrap about">
           <div className="about-sticky">
-            <span className="tag">01 — O kompaniji</span>
-            <div className="year">1996<sup>Osnovano</sup></div>
+            <span className="tag">O kompaniji</span>
+            <div><div className="year">1996<sup>Godina osnivanja</sup></div><div className="year-rule" /></div>
           </div>
           <div className="about-body">
             <Reveal>
@@ -77,12 +68,12 @@ export default function Home() {
             </Reveal>
             <div className="about-photos">
               <Reveal img as="figure">
-                <Img name="bp-ljusina-noc" alt="Benzinska pumpa IBRAHIMOVIĆ-OIL u Ljusini" />
-                <figcaption className="mono">Fig. 01 — BP Ibrahimović, Ljusina</figcaption>
+                <Img name="bp-dan" alt="Benzinska pumpa IBRAHIMOVIĆ-OIL i caffe bar" />
+                <figcaption className="mono">BP Ibrahimović-Oil i caffe bar</figcaption>
               </Reveal>
               <Reveal img as="figure" delay={120}>
                 <Img name="cisterne" alt="Autocisterne IBRAHIMOVIĆ" />
-                <figcaption className="mono">Fig. 02 — Distribucija derivata</figcaption>
+                <figcaption className="mono">Transport naftnih derivata</figcaption>
               </Reveal>
             </div>
           </div>
